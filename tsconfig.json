@@ -16,6 +16,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "outDir": "./types",
+    "rootDir": "./src",
     "types": ["node"]
   },
   "include": ["src"],

@@ -36,7 +36,6 @@
 ### Minor Changes
 
 - Add `src`, `llm` and `ratio` attributes.
-
   - `src`: a ready image URL (or data URL). When set, the component acts as a
     plain `<img>` and never calls the endpoint — for already-known/precomputed
     images. Highest priority in the resolve order.
@@ -59,7 +58,6 @@
   `inherit`.
 
 - v2: server-owned, id-addressable images.
-
   - Rename `src` attribute to `endpoint`.
   - The component now sends a single POST `{ prompt, imageId?, width, height }`
     and lets the server decide between returning a stored image or generating a

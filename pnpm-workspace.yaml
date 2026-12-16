@@ -2,4 +2,4 @@ allowBuilds:
   esbuild: true
   msw: true
 minimumReleaseAgeExclude:
-  - '@tanstack/ai@0.41.0'
+  - "@tanstack/ai@0.41.0"

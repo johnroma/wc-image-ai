@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url'
 import { nanoid } from 'nanoid'
 import sharp from 'sharp'
 import { generateImageBuffer as defaultGenerateImageBuffer } from '../dist/server.js'
+import { InvalidReferenceImageError } from './invalid-reference-image-error.mjs'
 import {
   detectImageMimeType,
   MAX_PROMPT_TEXT_BYTES,
@@ -181,7 +182,7 @@ async function assertDecodableImage(bytes, signal) {
   } catch (error) {
     if (signal.aborted) throw signal.reason
     if (error instanceof ImageDimensionsError) throw error
-    throw new TypeError(
+    throw new InvalidReferenceImageError(
       'Reference image does not contain a valid PNG, JPEG, or WebP image.',
     )
   } finally {

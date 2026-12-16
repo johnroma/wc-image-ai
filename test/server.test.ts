@@ -156,21 +156,24 @@ describe('generateImageBuffer with mocked provider uploads', () => {
         },
         'unsupported MIME type',
       ],
-    ])('rejects %s before attempting an upload', async (_label, source, message) => {
-      await expect(
-        generateImageBuffer(
-          [
-            { type: 'text', content: 'edit image 1' },
-            { type: 'image', source } as MediaPromptPart,
-          ],
-          1024,
-          1024,
-          { provider: 'openai' },
-        ),
-      ).rejects.toThrow(message)
+    ])(
+      'rejects %s before attempting an upload',
+      async (_label, source, message) => {
+        await expect(
+          generateImageBuffer(
+            [
+              { type: 'text', content: 'edit image 1' },
+              { type: 'image', source } as MediaPromptPart,
+            ],
+            1024,
+            1024,
+            { provider: 'openai' },
+          ),
+        ).rejects.toThrow(message)
 
-      expect(providerRequests).toHaveLength(0)
-    })
+        expect(providerRequests).toHaveLength(0)
+      },
+    )
 
     it.each([
       [
@@ -186,15 +189,20 @@ describe('generateImageBuffer with mocked provider uploads', () => {
         new HttpResponse('mocked gateway failure', { status: 502 }),
         'mocked gateway failure',
       ],
-    ])('surfaces a mocked %s provider error', async (_label, response, message) => {
-      providerMockServer.use(http.post(OPENAI_GENERATIONS_URL, () => response))
+    ])(
+      'surfaces a mocked %s provider error',
+      async (_label, response, message) => {
+        providerMockServer.use(
+          http.post(OPENAI_GENERATIONS_URL, () => response),
+        )
 
-      await expect(
-        generateImageBuffer('draw a tiny rocket', 1024, 1024, {
-          provider: 'openai',
-        }),
-      ).rejects.toThrow(message)
-    })
+        await expect(
+          generateImageBuffer('draw a tiny rocket', 1024, 1024, {
+            provider: 'openai',
+          }),
+        ).rejects.toThrow(message)
+      },
+    )
 
     it('rejects a mocked success response with no image data', async () => {
       providerMockServer.use(
@@ -273,15 +281,18 @@ describe('generateImageBuffer with mocked provider uploads', () => {
         new HttpResponse('mocked Gemini gateway failure', { status: 502 }),
         'mocked Gemini gateway failure',
       ],
-    ])('surfaces a mocked %s provider error', async (_label, response, message) => {
-      providerMockServer.use(http.post(GEMINI_URL, () => response))
+    ])(
+      'surfaces a mocked %s provider error',
+      async (_label, response, message) => {
+        providerMockServer.use(http.post(GEMINI_URL, () => response))
 
-      await expect(
-        generateImageBuffer('draw a tiny rocket', 1024, 1024, {
-          provider: 'gemini',
-        }),
-      ).rejects.toThrow(message)
-    })
+        await expect(
+          generateImageBuffer('draw a tiny rocket', 1024, 1024, {
+            provider: 'gemini',
+          }),
+        ).rejects.toThrow(message)
+      },
+    )
 
     it('rejects a mocked success response with no image data', async () => {
       providerMockServer.use(
@@ -349,14 +360,17 @@ describe('generateImageBuffer with mocked provider uploads', () => {
         { buffer: new Uint8Array([1]), mimeType: 'text/plain' },
         'invalid MIME type',
       ],
-    ])('rejects custom generators returning %s', async (_label, result, message) => {
-      await expect(
-        generateImageBuffer('custom', 320, 180, {
-          provider: 'custom',
-          generate: async () => result as never,
-        }),
-      ).rejects.toThrow(message)
-    })
+    ])(
+      'rejects custom generators returning %s',
+      async (_label, result, message) => {
+        await expect(
+          generateImageBuffer('custom', 320, 180, {
+            provider: 'custom',
+            generate: async () => result as never,
+          }),
+        ).rejects.toThrow(message)
+      },
+    )
 
     it('rejects oversized dimensions before contacting a provider', async () => {
       await expect(

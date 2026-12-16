@@ -123,18 +123,23 @@ describe('demo media prompt', () => {
         return bytes
       })(),
     ],
-  ])('rejects excessive %s dimensions before browser decode', async (_type, bytes) => {
-    const createImageBitmap = vi.fn()
-    vi.stubGlobal('createImageBitmap', createImageBitmap)
-    const file = new File([bytes], 'oversized-image', {
-      type: 'application/octet-stream',
-    })
+  ])(
+    'rejects excessive %s dimensions before browser decode',
+    async (_type, bytes) => {
+      const createImageBitmap = vi.fn()
+      vi.stubGlobal('createImageBitmap', createImageBitmap)
+      const file = new File([bytes], 'oversized-image', {
+        type: 'application/octet-stream',
+      })
 
-    await expect(createMediaPrompt('Inspect safely.', [file])).rejects.toThrow(
-      `dimensions must not exceed ${MAX_REFERENCE_DIMENSION}px`,
-    )
-    expect(createImageBitmap).not.toHaveBeenCalled()
-  })
+      await expect(
+        createMediaPrompt('Inspect safely.', [file]),
+      ).rejects.toThrow(
+        `dimensions must not exceed ${MAX_REFERENCE_DIMENSION}px`,
+      )
+      expect(createImageBitmap).not.toHaveBeenCalled()
+    },
+  )
 
   it('uses the plain string prompt when no reference image is selected', async () => {
     await expect(createMediaPrompt('Draw a rocket.', [])).resolves.toBe(

@@ -36,8 +36,7 @@ type RatioEnumCapabilities = {
 }
 
 export type ProviderCanvasCapabilities =
-  | PixelCanvasCapabilities
-  | RatioEnumCapabilities
+  PixelCanvasCapabilities | RatioEnumCapabilities
 
 export const PROVIDER_CANVAS_CAPABILITIES = {
   openai: {

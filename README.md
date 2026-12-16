@@ -16,11 +16,11 @@ generation happens server-side — API keys never leave the server.
 
 ## Packages
 
-| Import | Environment | What it does |
-|---|---|---|
-| `wc-img-ai` | browser | `<ai-img>` web component |
-| `wc-img-ai/provider-ratios` | browser + server | Provider ratio lists, canvas capabilities, type utilities |
-| `wc-img-ai/server` | Node.js server | `generateImageBuffer` — full multi-provider generation brain |
+| Import                      | Environment      | What it does                                                 |
+| --------------------------- | ---------------- | ------------------------------------------------------------ |
+| `wc-img-ai`                 | browser          | `<ai-img>` web component                                     |
+| `wc-img-ai/provider-ratios` | browser + server | Provider ratio lists, canvas capabilities, type utilities    |
+| `wc-img-ai/server`          | Node.js server   | `generateImageBuffer` — full multi-provider generation brain |
 
 ---
 
@@ -38,21 +38,21 @@ pnpm add wc-img-ai
 
 ### Attributes
 
-| Attribute   | Reflected | Description |
-| ----------- | --------- | ----------- |
-| `src`       | —         | A ready image URL. When set the component acts as a plain `<img>` and skips the endpoint entirely. Highest priority. |
-| `endpoint`  | —         | Your server route. Receives the POST described below. |
-| `prompt`    | —         | Description used to generate the image. |
-| `image-id`  | on mint   | Storage handle. Provide a known id to skip generation; the server reflects the minted id back on new images. |
-| `llm`       | —         | Provider hint forwarded to the endpoint (`openai`, `gemini`). |
-| `ratio`     | —         | Aspect ratio forwarded to the endpoint (`16:9`, `4:1`, …). With `width`, derives the effective height. |
-| `light`     | —         | Boolean hint forwarded for `llm="gemini"`; selects Gemini Flash Lite instead of regular Flash. |
-| `subscription` | —      | Requests the endpoint's subscription-backed transport instead of API billing. |
-| `regenerate` | —        | Bypasses and replaces the endpoint cache for this generation identity. |
-| `fallback`  | —         | URL shown if nothing resolves. Defaults to a 1×1 transparent PNG. |
-| `width`     | ✅        | Intrinsic width — used for box aspect-ratio and sent to the endpoint. |
-| `height`    | —         | Optional intrinsic height; derived when omitted and `width`/`ratio` are set. |
-| `alt`       | ✅        | Alt text for the inner `<img>`. |
+| Attribute      | Reflected | Description                                                                                                          |
+| -------------- | --------- | -------------------------------------------------------------------------------------------------------------------- |
+| `src`          | —         | A ready image URL. When set the component acts as a plain `<img>` and skips the endpoint entirely. Highest priority. |
+| `endpoint`     | —         | Your server route. Receives the POST described below.                                                                |
+| `prompt`       | —         | Description used to generate the image.                                                                              |
+| `image-id`     | on mint   | Storage handle. Provide a known id to skip generation; the server reflects the minted id back on new images.         |
+| `llm`          | —         | Provider hint forwarded to the endpoint (`openai`, `gemini`).                                                        |
+| `ratio`        | —         | Aspect ratio forwarded to the endpoint (`16:9`, `4:1`, …). With `width`, derives the effective height.               |
+| `light`        | —         | Boolean hint forwarded for `llm="gemini"`; selects Gemini Flash Lite instead of regular Flash.                       |
+| `subscription` | —         | Requests the endpoint's subscription-backed transport instead of API billing.                                        |
+| `regenerate`   | —         | Bypasses and replaces the endpoint cache for this generation identity.                                               |
+| `fallback`     | —         | URL shown if nothing resolves. Defaults to a 1×1 transparent PNG.                                                    |
+| `width`        | ✅        | Intrinsic width — used for box aspect-ratio and sent to the endpoint.                                                |
+| `height`       | —         | Optional intrinsic height; derived when omitted and `width`/`ratio` are set.                                         |
+| `alt`          | ✅        | Alt text for the inner `<img>`.                                                                                      |
 
 ### How it resolves
 
@@ -70,16 +70,18 @@ If the returned URL fails to load in the browser, the component retries once
 ### Events
 
 **`ai-image`** — fired after a successful resolve:
+
 ```js
-el.addEventListener("ai-image", (e) => {
+el.addEventListener('ai-image', (e) => {
   // e.detail = { id, url, prompt, blob? }
   db.save({ id: e.detail.id, url: e.detail.url })
 })
 ```
 
 **`ai-image-error`** — fired before settling on the fallback:
+
 ```js
-el.addEventListener("ai-image-error", (e) => {
+el.addEventListener('ai-image-error', (e) => {
   console.error(e.detail.message, e.detail.status)
 })
 ```
@@ -114,10 +116,10 @@ import { generateImageBuffer } from 'wc-img-ai/server'
 
 ```ts
 const { buffer, mimeType } = await generateImageBuffer(
-  "a vintage travel poster of Lisbon",
+  'a vintage travel poster of Lisbon',
   1536,
   864,
-  { provider: 'gemini', aspectRatio: '16:9' }   // options optional
+  { provider: 'gemini', aspectRatio: '16:9' }, // options optional
 )
 // buffer: Buffer, mimeType: 'image/png' | 'image/jpeg'
 ```
@@ -133,14 +135,11 @@ array of text and image parts. Put the instructions and references in the same
 prompt so their relationship is explicit:
 
 ```ts
-import {
-  generateImageBuffer,
-  type MediaPrompt,
-} from 'wc-img-ai/server'
+import { generateImageBuffer, type MediaPrompt } from 'wc-img-ai/server'
 
-const referenceData = Buffer.from(
-  await referenceImage.arrayBuffer(),
-).toString('base64')
+const referenceData = Buffer.from(await referenceImage.arrayBuffer()).toString(
+  'base64',
+)
 
 const prompt: MediaPrompt = [
   { type: 'text', content: 'Use image 1 as the composition reference.' },
@@ -182,7 +181,8 @@ const image = await generateImageBuffer(prompt, width, height, {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ prompt, width, height }),
     })
-    if (!response.ok) throw new Error(`local generator failed: ${response.status}`)
+    if (!response.ok)
+      throw new Error(`local generator failed: ${response.status}`)
     return {
       buffer: new Uint8Array(await response.arrayBuffer()),
       mimeType: 'image/png',
@@ -199,12 +199,21 @@ receives an abort signal enforcing the configured `timeoutMs`.
 For implementing your own fallback strategy:
 
 ```ts
-import { withinOpenaiRatio, openaiGenerationSize, nearestGeminiRatio } from 'wc-img-ai/server'
+import {
+  withinOpenaiRatio,
+  openaiGenerationSize,
+  nearestGeminiRatio,
+} from 'wc-img-ai/server'
 
 async function generateWithFallback(prompt, width, height) {
   if (withinOpenaiRatio(width, height)) {
-    try { return await generateImageBuffer(prompt, width, height, { provider: 'openai' }) }
-    catch { /* try next */ }
+    try {
+      return await generateImageBuffer(prompt, width, height, {
+        provider: 'openai',
+      })
+    } catch {
+      /* try next */
+    }
   }
   return generateImageBuffer(prompt, width, height, {
     provider: 'gemini',
@@ -215,11 +224,11 @@ async function generateWithFallback(prompt, width, height) {
 
 ### Environment variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `OPENAI_API_KEY` | — | Required for OpenAI provider |
-| `GEMINI_API_KEY` | — | Required for Gemini provider |
-| `OPENAI_IMAGE_MODEL` | `gpt-image-2` | Override OpenAI model |
+| Variable             | Default                  | Description                                                              |
+| -------------------- | ------------------------ | ------------------------------------------------------------------------ |
+| `OPENAI_API_KEY`     | —                        | Required for OpenAI provider                                             |
+| `GEMINI_API_KEY`     | —                        | Required for Gemini provider                                             |
+| `OPENAI_IMAGE_MODEL` | `gpt-image-2`            | Override OpenAI model                                                    |
 | `GEMINI_IMAGE_MODEL` | `gemini-3.1-flash-image` | Override the regular Gemini model; `light` explicitly selects Flash Lite |
 
 ### Minimal server example
@@ -241,8 +250,10 @@ async function handleImagePost(body) {
   if (!prompt) throw new Error('prompt required')
 
   const { buffer, mimeType } = await generateImageBuffer(
-    prompt, width ?? 0, height ?? 0,
-    { provider: llm, aspectRatio: ratio }
+    prompt,
+    width ?? 0,
+    height ?? 0,
+    { provider: llm, aspectRatio: ratio },
   )
 
   const id = nanoid()
@@ -263,15 +274,20 @@ ratios and canvas constraints each provider supports.
 
 ```ts
 import {
-  OPENAI_RATIOS, GEMINI_RATIOS,
+  OPENAI_RATIOS,
+  GEMINI_RATIOS,
   PROVIDER_CANVAS_CAPABILITIES,
   generationCanvasForProvider,
   isRatioSupported,
   GEMINI_MODEL_CAPABILITIES,
   assertGeminiGenerationSupported,
-  type HeroProvider, type OpenAiRatio, type GeminiRatio,
-  type GeminiImageModel, type GeminiImageSize,
-  type GeminiFlashImageSize, type GeminiFlashLiteImageSize,
+  type HeroProvider,
+  type OpenAiRatio,
+  type GeminiRatio,
+  type GeminiImageModel,
+  type GeminiImageSize,
+  type GeminiFlashImageSize,
+  type GeminiFlashLiteImageSize,
 } from 'wc-img-ai/provider-ratios'
 ```
 
