@@ -1,6 +1,6 @@
 {
   "name": "wc-img-ai",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "Use AI to generate images for your img tags.",
   "author": {
     "name": "John Romani",
@@ -70,7 +70,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-wc": "^3.1.1",
     "globals": "^17.15.0",
-    "msw": "^3.0.12",
+    "msw": "^3.0.13",
     "nanoid": "^6.0.2",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
