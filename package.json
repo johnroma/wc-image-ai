@@ -1,6 +1,6 @@
 {
   "name": "wc-img-ai",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "description": "Use AI to generate images for your img tags.",
   "author": {
     "name": "John Romani",
@@ -74,7 +74,7 @@
     "nanoid": "^6.0.2",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
   "dependencies": {
